@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Quiz App</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.quiz-container{
+    background:white;
+    width:90%;
+    max-width:600px;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+#question{
+    margin-bottom:20px;
+    color:#222;
+}
+
+.option{
+    width:100%;
+    text-align:left;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+    background:#f1f1f1;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+.option:hover{
+    background:#dfe6e9;
+}
+
+.correct{
+    background:#2ecc71 !important;
+    color:white;
+}
+
+.wrong{
+    background:#e74c3c !important;
+    color:white;
+}
+
+#nextBtn{
+    margin-top:15px;
+    padding:12px 20px;
+    border:none;
+    background:#3498db;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    display:none;
+}
+
+#nextBtn:hover{
+    background:#2980b9;
+}
+
+#score{
+    font-size:24px;
+    text-align:center;
+    margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+
+    <h1>JavaScript Quiz</h1>
+
+    <div id="quiz">
+        <h2 id="question"></h2>
+
+        <button class="option"></button>
+        <button class="option"></button>
+        <button class="option"></button>
+        <button class="option"></button>
+
+        <button id="nextBtn">Next Question</button>
+    </div>
+
+    <div id="result" style="display:none;">
+        <h2>Quiz Completed 🎉</h2>
+        <p id="score"></p>
+    </div>
+
+</div>
+
+<script>
+
+
+const quizData = [
+
+{
+question:"Which keyword creates a variable that can be changed later?",
+options:["const","let","function","return"],
+answer:1
+},
+
+{
+question:"Which keyword creates a variable that cannot be reassigned?",
+options:["var","let","const","new"],
+answer:2
+},
+
+{
+question:"What does console.log() do?",
+options:["Changes HTML","Prints to console","Creates variables","Shows alerts"],
+answer:1
+},
+
+{
+question:"Which data type stores text?",
+options:["Boolean","Number","String","Array"],
+answer:2
+},
+
+{
+question:"Which data type stores true or false?",
+options:["Boolean","String","Number","Object"],
+answer:0
+},
+
+{
+question:"Which data type stores multiple values?",
+options:["Array","String","Boolean","Null"],
+answer:0
+},
+
+{
+question:"How do you create an array?",
+options:[
+"{1,2,3}",
+"(1,2,3)",
+"[1,2,3]",
+"<1,2,3>"
+],
+answer:2
+},
+
+{
+question:"Which method adds an item to the end of an array?",
+options:["pop()","push()","shift()","slice()"],
+answer:1
+},
+
+{
+question:"Which method removes the last item from an array?",
+options:["pop()","push()","filter()","map()"],
+answer:0
+},
+
+{
+question:"Which method removes the first item from an array?",
+options:["push()","shift()","slice()","length"],
+answer:1
+},
+
+{
+question:"Which method adds an item to the beginning of an array?",
+options:["push()","unshift()","pop()","forEach()"],
+answer:1
+},
+
+{
+question:"What property returns the length of an array?",
+options:["size","count","length","items"],
+answer:2
+},
+
+{
+question:"Which method checks if an array contains a value?",
+options:["filter()","includes()","push()","join()"],
+answer:1
+},
+
+{
+question:"Which method runs a function for every array item?",
+options:["map()","forEach()","push()","slice()"],
+answer:1
+},
+
+{
+question:"Which method creates a new transformed array?",
+options:["filter()","map()","shift()","pop()"],
+answer:1
+},
+
+{
+question:"Which method keeps only matching items?",
+options:["map()","push()","filter()","pop()"],
+answer:2
+},
+
+{
+question:"What does typeof return?",
+options:["Value","Data Type","Array","Object"],
+answer:1
+},
+
+{
+question:"What is the result of typeof 'Hello'?",
+options:["number","boolean","string","object"],
+answer:2
+},
+
+{
+question:"What is the result of typeof 25?",
+options:["number","string","boolean","null"],
+answer:0
+},
+
+{
+question:"Which function shows a popup message?",
+options:["prompt()","alert()","console.log()","print()"],
+answer:1
+},
+
+{
+question:"Which function asks the user for input?",
+options:["prompt()","alert()","confirm()","console.log()"],
+answer:0
+},
+
+{
+question:"Which statement is used for decisions?",
+options:["for","if","while","map"],
+answer:1
+},
+
+{
+question:"Which statement runs when an if condition is false?",
+options:["loop","function","else","return"],
+answer:2
+},
+
+{
+question:"Which loop repeats code a fixed number of times?",
+options:["if","for","const","alert"],
+answer:1
+},
+
+{
+question:"What symbol is used for greater than?",
+options:["<",">","=","!"],
+answer:1
+},
+
+{
+question:"What symbol means equal value comparison?",
+options:["=","==","===","=>"],
+answer:2
+},
+
+{
+question:"What does a function do?",
+options:[
+"Stores styles",
+"Stores reusable code",
+"Creates HTML",
+"Creates arrays"
+],
+answer:1
+},
+
+{
+question:"How do you call a function named greet?",
+options:[
+"greet;",
+"call greet;",
+"greet()",
+"function greet"
+],
+answer:2
+},
+
+{
+question:"Which keyword sends a value back from a function?",
+options:["break","continue","return","let"],
+answer:2
+},
+
+{
+question:"Which object represents the webpage?",
+options:["window","document","console","screen"],
+answer:1
+},
+
+{
+question:"What does getElementById() do?",
+options:[
+"Creates HTML",
+"Finds an element by id",
+"Deletes HTML",
+"Adds CSS"
+],
+answer:1
+},
+
+{
+question:"Which property changes text inside an element?",
+options:["value","innerHTML","style","class"],
+answer:1
+},
+
+{
+question:"Which property gets text from an input field?",
+options:["value","innerHTML","style","name"],
+answer:0
+},
+
+{
+question:"Which property changes CSS styles?",
+options:["html","css","style","design"],
+answer:2
+},
+
+{
+question:"What event occurs when a button is clicked?",
+options:["hover","submit","click","change"],
+answer:2
+},
+
+{
+question:"Which method listens for events?",
+options:[
+"addEventListener()",
+"listen()",
+"event()",
+"onclickListener()"
+],
+answer:0
+},
+
+{
+question:"How do you create an object?",
+options:[
+"[name:'Ali']",
+"{name:'Ali'}",
+"(name:'Ali')",
+"<name:'Ali'>"
+],
+answer:1
+},
+
+{
+question:"How do you access an object property?",
+options:[
+"student-name",
+"student(name)",
+"student.name",
+"student:name"
+],
+answer:2
+},
+
+{
+question:"Which method returns object keys?",
+options:[
+"Object.values()",
+"Object.keys()",
+"Object.names()",
+"Object.list()"
+],
+answer:1
+},
+
+{
+question:"Which method returns object values?",
+options:[
+"Object.keys()",
+"Object.items()",
+"Object.values()",
+"Object.data()"
+],
+answer:2
+},
+
+{
+question:"Which keyword removes an object property?",
+options:[
+"remove",
+"delete",
+"clear",
+"destroy"
+],
+answer:1
+},
+
+{
+question:"What value represents 'nothing intentionally'?",
+options:[
+"undefined",
+"0",
+"null",
+"false"
+],
+answer:2
+},
+
+{
+question:"What value means a variable exists but has no value?",
+options:[
+"null",
+"false",
+"undefined",
+"empty"
+],
+answer:2
+},
+
+{
+question:"Which method converts text to uppercase?",
+options:[
+"upper()",
+"toUpperCase()",
+"capitalize()",
+"bigText()"
+],
+answer:1
+},
+
+{
+question:"Which method converts text to lowercase?",
+options:[
+"lower()",
+"small()",
+"toLowerCase()",
+"textLower()"
+],
+answer:2
+},
+
+{
+question:"Which property returns the number of characters in a string?",
+options:[
+"count",
+"size",
+"length",
+"characters"
+],
+answer:2
+},
+
+{
+question:"Which method cuts part of a string?",
+options:[
+"split()",
+"slice()",
+"join()",
+"trim()"
+],
+answer:1
+},
+
+{
+question:"Which method checks if text exists inside a string?",
+options:[
+"search()",
+"check()",
+"includes()",
+"find()"
+],
+answer:2
+},
+
+{
+question:"What symbol starts a single-line comment?",
+options:[
+"/*",
+"<!--",
+"//",
+"#"
+],
+answer:2
+},
+
+{
+question:"Which keyword declares a function?",
+options:[
+"create",
+"function",
+"method",
+"new"
+],
+answer:1
+},
+
+{
+question:"Which keyword is generally preferred for variables that change?",
+options:[
+"const",
+"let",
+"static",
+"final"
+],
+answer:1
+}
+
+];
+
+
+
+let currentQuestion = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const optionEls = document.querySelectorAll(".option");
+const nextBtn = document.getElementById("nextBtn");
+
+function loadQuestion(){
+
+    let current = quizData[currentQuestion];
+
+    questionEl.innerText = current.question;
+
+    optionEls.forEach((button,index)=>{
+
+        button.innerText = current.options[index];
+
+        button.classList.remove("correct");
+        button.classList.remove("wrong");
+
+        button.disabled = false;
+
+    });
+
+    nextBtn.style.display = "none";
+}
+
+function selectAnswer(index){
+
+    let correctAnswer = quizData[currentQuestion].answer;
+
+    if(index === correctAnswer){
+
+        optionEls[index].classList.add("correct");
+        score++;
+
+    }else{
+
+        optionEls[index].classList.add("wrong");
+
+        optionEls[correctAnswer]
+        .classList.add("correct");
+    }
+
+    optionEls.forEach(button=>{
+        button.disabled = true;
+    });
+
+    nextBtn.style.display = "block";
+}
+
+optionEls.forEach((button,index)=>{
+
+    button.addEventListener("click",function(){
+
+        selectAnswer(index);
+
+    });
+
+});
+
+nextBtn.addEventListener("click",function(){
+
+    currentQuestion++;
+
+    if(currentQuestion < quizData.length){
+
+        loadQuestion();
+
+    }else{
+
+        document.getElementById("quiz").style.display = "none";
+
+        document.getElementById("result").style.display = "block";
+
+        document.getElementById("score").innerText =
+        `Your Score: ${score} / ${quizData.length}`;
+
+    }
+
+});
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
